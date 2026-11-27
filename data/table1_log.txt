@@ -1,0 +1,92 @@
+# Run of commit 4e01ecc on 2026-11-27 07:53, julia version 1.13.0, Apple M5, 16 GB RAM
+
+================ OFFLINE COMPUTATION =================
+
+================ MONTE CARLO =================
+Trial 1 completed.
+Trial 2 completed.
+Trial 3 completed.
+Trial 4 completed.
+Trial 5 completed.
+Trial 6 completed.
+Trial 7 completed.
+Trial 8 completed.
+Trial 9 completed.
+Trial 10 completed.
+Trial 11 completed.
+Trial 12 completed.
+Trial 13 completed.
+Trial 14 completed.
+Trial 15 completed.
+Trial 16 completed.
+Trial 17 completed.
+Trial 18 completed.
+Trial 19 completed.
+Trial 20 completed.
+Trial 21 completed.
+Trial 22 completed.
+Trial 23 completed.
+Trial 24 completed.
+Trial 25 completed.
+Trial 26 completed.
+Trial 27 completed.
+Trial 28 completed.
+Trial 29 completed.
+Trial 30 completed.
+Trial 31 completed.
+Trial 32 completed.
+Trial 33 completed.
+Trial 34 completed.
+Trial 35 completed.
+Trial 36 completed.
+Trial 37 completed.
+Trial 38 completed.
+Trial 39 completed.
+Trial 40 completed.
+Trial 41 completed.
+Trial 42 completed.
+Trial 43 completed.
+Trial 44 completed.
+Trial 45 completed.
+Trial 46 completed.
+Trial 47 completed.
+Trial 48 completed.
+Trial 49 completed.
+Trial 50 completed.
+Saved switching_sequences to data/switching_sequences_2026-11-27_093350.jls
+Saved trajectories to data/trajectories_2026-11-27_093350.jls
+Saved table1_results to data/table1_results_2026-11-27_093350.jls
+
+Single-node controller (common P and K)
+  - mean_cost = 1260.06784, V(x0) = 1654.997153, offline = 0.044491 s, online = 1.0e-5 s
+
+Path-complete (complete graph) results (SDP procedure)
+  - Order = 1: mean_cost = 1261.074223 ± 17.361129, V(x0) = 1657.668316, offline = 0.174649 s, online = 5.0e-5 s, total = 0.174699 s
+  - Order = 2: mean_cost = 1261.002277 ± 17.361135, V(x0) = 1657.452678, offline = 0.445416 s, online = 0.00011 s, total = 0.445526 s
+  - Order = 3: mean_cost = 1232.412253 ± 17.374228, V(x0) = 1556.038042, offline = 0.957421 s, online = 0.0004 s, total = 0.957821 s
+  - Order = 4: mean_cost = 1214.3732 ± 17.375139, V(x0) = 1471.209395, offline = 5.484364 s, online = 0.001505 s, total = 5.485869 s
+
+Path-complete (co-complete graph) results (alternate optimization)
+  - Order = 1: mean_cost = 1196.571672 ± 17.397536, V(x0) = 1279.749629, offline = 1.403762 s, online = 1.0e-5 s, total = 1.403772 s
+  - Order = 2: mean_cost = 1196.515426 ± 17.403538, V(x0) = 1279.738448, offline = 4.342406 s, online = 9.0e-6 s, total = 4.342416 s
+  - Order = 3: mean_cost = 1196.501785 ± 17.405297, V(x0) = 1279.721938, offline = 12.331238 s, online = 9.0e-6 s, total = 12.331247 s
+  - Order = 4: mean_cost = 1196.472036 ± 17.409343, V(x0) = 1279.713894, offline = 52.197084 s, online = 1.0e-5 s, total = 52.197094 s
+
+================ MPC RESULTS =================
+
+Horizon = 2
+  - MPC (no terminal cost):           cost = 1562.43011 ± 18.09226, online = 0.068561 s
+  - MPC + terminal cost (common P):   cost = 1254.201071 ± 17.365408, offline = 0.044491 s, online = 0.22069 s, total = 0.265181 s
+
+Horizon = 3
+  - MPC (no terminal cost):           cost = 1534.876553 ± 17.996156, online = 0.230357 s
+  - MPC + terminal cost (common P):   cost = 1250.597222 ± 17.367975, offline = 0.044491 s, online = 1.131089 s, total = 1.17558 s
+
+Horizon = 4
+  - MPC (no terminal cost):           cost = 1509.715812 ± 17.913989, online = 1.017978 s
+  - MPC + terminal cost (common P):   cost = 1247.218257 ± 17.370049, offline = 0.044491 s, online = 10.081437 s, total = 10.125928 s
+
+Horizon = 5
+  - MPC (no terminal cost):           cost = 1486.713682 ± 17.843375, online = 6.694924 s
+  - MPC + terminal cost (common P):   cost = 1244.058337 ± 17.373026, offline = 0.044491 s, online = 26.967182 s, total = 27.011673 s
+  - MPC + terminal cost (order 1 dual De Bruijn):    cost = 1196.604769 ± 17.394463, offline = 1.40964 s, online = 71.630693 s, total = 73.040334 s
