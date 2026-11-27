@@ -70,6 +70,9 @@ pc_results = Dict{Int, Dict{Symbol, Any}}()
 # storage for co-complete graph results (alternate optimization)
 pc_co_results = Dict{Int, Dict{Symbol, Any}}()
 
+# storage for single-node controller results (common P and K, computed by the SDP)
+single_results = Dict{Symbol, Any}(:cost => Float64[], :t_on => 0.0)
+
 # storage for MPC results
 # without terminal cost
 mpc_results = Dict{Any, Any}()
@@ -101,6 +104,10 @@ trajectories = Dict(
     :mpc_terminal_common => Vector{Vector{SVector{dim,Float64}}}(),
     :mpc_terminal_dualDb => Vector{Vector{SVector{dim,Float64}}}()
 )
+
+# Compile the synthesis functions so that compilation is not counted in the offline times
+single_sdp(A, B, Q, R, de_bruijn(1, length(A), mode = :complete))
+alternate_optimization(A, B, Q, R, de_bruijn(1, length(A), mode = :co_complete); N = 2)
 
 println("\n================ OFFLINE COMPUTATION =================")
 
@@ -187,6 +194,12 @@ end
 mpc_terminal_cost_common_results[:P] = P_common
 mpc_terminal_cost_common_results[:K] = K_common
 mpc_terminal_cost_common_results[:t_off] = t_off
+
+# Single-node controller: common P and K (classical quadratic guaranteed-cost control)
+single_results[:P] = P_common
+single_results[:K] = K_common
+single_results[:V] = x0' * P_common[1] * x0
+single_results[:t_off] = t_off
 
 # Terminal cost function for MPC (dual De Bruijn graph)
 pc = de_bruijn(
@@ -329,6 +342,16 @@ for trial in 1:num_trials
     end
 
     # ========================================================
+    # Single node (common P and K)
+    # ========================================================
+
+    let K = K_common[1]
+        J, t_on, _ = simulate_system(x -> K * x, x0, A, B, Q, R, switching_sequence)
+        push!(single_results[:cost], J)
+        single_results[:t_on] += t_on / num_trials
+    end
+
+    # ========================================================
     # Complete
     # ========================================================
 
@@ -398,6 +421,20 @@ end
 
 save_data(all_switching_sequences, "switching_sequences")
 save_data(trajectories, "trajectories")
+save_data(Dict(
+    :single => single_results,
+    :complete => pc_results,
+    :cocomplete => pc_co_results,
+    :mpc => mpc_results,
+    :mpc_terminal_common => mpc_terminal_cost_common_results,
+    :mpc_terminal_dualDb => mpc_terminal_cost_results
+), "table1_results")
+
+println("\nSingle-node controller (common P and K)")
+println("  - mean_cost = ", round(mean(single_results[:cost]), digits = 6),
+        ", V(x0) = ", round(single_results[:V], digits = 6),
+        ", offline = ", round(single_results[:t_off], digits = 6), " s",
+        ", online = ", round(single_results[:t_on], sigdigits = 2), " s")
 
 print_path_complete_results(pc_results, "Path-complete (complete graph) results (SDP procedure)")
 print_path_complete_results(pc_co_results, "Path-complete (co-complete graph) results (alternate optimization)")

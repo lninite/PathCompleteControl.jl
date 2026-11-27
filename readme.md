@@ -47,7 +47,9 @@ These scripts generate the data and figures reported in the manuscript.
   Reproduces Figure 5 of the paper, illustrating the computed upper bounds obtained with our approach for a two-dimensional system.
 
 - `temperature_regulation.jl`  
-  Reproduces Table 1 of the paper, comparing our approach (complete and co-complete graphs) with MPC (with and without a terminal cost) in terms of cost and computation time.
+  Reproduces Table 1 of the paper, comparing our approach (single-node graph, i.e., classical quadratic guaranteed-cost control with a common $P$ and a common $K$, and primal and dual De Bruijn graphs) with MPC (with and without a terminal cost) in terms of cost and computation time. Run it from the root of the repository with `julia --project=. experiments/temperature_regulation.jl`; the results are printed and saved in `data/`. The log of the run used for the paper is `data/table1_log.txt`.
+
+  *Note on reproducibility.* For complete graphs (single node and primal De Bruijn graphs), MOSEK terminates the SDP with status `SLOW_PROGRESS`. The returned solutions are feasible (this is checked a posteriori in `single_sdp`), so that the policies and bounds are certified, but they are not necessarily optimal, and the values obtained for these graphs may slightly differ from one machine to another. The results for co-complete graphs and for MPC without terminal cost do not depend on this.
 
 - `plot_trajectories.jl`  
   Reproduces Figure 7 of the paper, comparing the closed-loop trajectories obtained with several controllers (path-complete controllers and MPC).
